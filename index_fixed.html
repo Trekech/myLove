@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100914">
+<title>Для тебя ❤️</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#100914;color:#ffe5ed;font-family:Georgia,"Times New Roman",serif}
+body{min-height:100svh;background:radial-gradient(ellipse at 50% 42%,#39152d 0,#1b1020 48%,#0c0911 100%);overflow-x:hidden}
+main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 14px calc(28px + env(safe-area-inset-bottom));text-align:center;position:relative}
+.glow{position:fixed;width:min(90vw,560px);aspect-ratio:1;border-radius:50%;background:#ff3c7b;filter:blur(105px);opacity:.13;top:30%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+h1{font-size:clamp(27px,7vw,42px);font-weight:400;letter-spacing:.035em;margin:0 0 9px;text-shadow:0 0 22px #ff6398}
+.sub{font-size:clamp(13px,3.7vw,16px);color:#e9b9ca;margin:0 0 12px;letter-spacing:.04em}
+#intro{display:flex;flex-direction:column;align-items:center}
+.intro{max-width:330px;line-height:1.65;color:#e9c3d1;font-size:16px;margin:14px 0 22px}
+button{border:1px solid #ff9abb88;border-radius:999px;padding:14px 25px;background:linear-gradient(135deg,#a92c5b,#6e214c);color:white;font:16px Georgia,serif;letter-spacing:.04em;box-shadow:0 8px 35px #ff3c7b30;cursor:pointer}
+button:active{transform:scale(.98)}
+.tiny{font:11px system-ui,sans-serif;color:#a98798;letter-spacing:.12em;text-transform:uppercase;margin-top:13px}
+#stage{display:none;width:100%;align-items:center;flex-direction:column}
+#stage.active{display:flex}
+svg{width:min(96vw,570px);height:auto;max-height:61svh;overflow:visible;filter:drop-shadow(0 0 15px #ff4f8650)}
+#heartOutline{fill:none;stroke:#ff91b8;stroke-width:1.4;opacity:.0;stroke-dasharray:1400;stroke-dashoffset:1400}
+.wordline{font-family:Georgia,"Times New Roman",serif;fill:#ffe0ea;opacity:0;letter-spacing:.5px}
+.final{opacity:0;transform:translateY(8px);transition:opacity 1.8s ease,transform 1.8s ease;margin-top:5px}
+.final.show{opacity:1;transform:translateY(0)}
+.final strong{display:block;font-size:clamp(23px,6vw,34px);font-weight:400;color:#ffd5e2;text-shadow:0 0 18px #ff4f86}
+.final span{display:block;font-size:14px;color:#d7aebe;margin-top:8px;line-height:1.55}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<main>
+<div id="intro">
+  <h1>Для тебя ❤️</h1>
+  <p class="intro">Я приготовил для тебя кое-что особенное.<br>Просто нажми и смотри до самого конца…</p>
+  <button id="start">Открыть моё сердце</button>
+  <div class="tiny">маленький сюрприз только для тебя</div>
+</div>
+<section id="stage" aria-live="polite">
+  <h1>Одно чувство. Тысячи языков.</h1>
+  <p class="sub">И каждое слово — о тебе</p>
+  <svg viewBox="0 0 520 470" role="img" aria-label="Сердце, постепенно заполненное признаниями в любви на разных языках">
+    <defs>
+      <clipPath id="heartClip">
+        <path d="M260 430 C225 398 45 278 45 160 C45 65 165 27 260 135 C355 27 475 65 475 160 C475 278 295 398 260 430Z"/>
+      </clipPath>
+    </defs>
+    <path id="heartOutline" d="M260 430 C225 398 45 278 45 160 C45 65 165 27 260 135 C355 27 475 65 475 160 C475 278 295 398 260 430Z"/>
+    <g clip-path="url(#heartClip)" id="wordRows"></g>
+  </svg>
+  <div class="final" id="final">
+    <strong>Я тебя люблю ❤️</strong>
+    <span>На любом языке. В любой точке мира.<br>В любой вселенной — я выбираю тебя.</span>
+  </div>
+</section>
+</main>
+<script>
+const phrases=[
+"Я тебя люблю","I love you","Je t’aime","Te amo","Ti amo","Ich liebe dich","Eu te amo","愛してる","사랑해","我爱你","Я кохаю тебе","Я цябе кахаю","Обичам те","Σ’ αγαπώ","Seni seviyorum","أحبك","אני אוהב אותך","मैं तुमसे प्यार करता हूँ","আমি তোমায় ভালোবাসি","நான் உன்னை காதலிக்கிறேன்","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ","હું તને પ્રેમ કરું છું","ฉันรักคุณ","Anh yêu em","Tôi yêu bạn","Aku cinta kamu","Mahal kita","Kocham cię","Miluji tě","Ľúbim ťa","Ljubim te","Volim te","Te iubesc","Szeretlek","Ik hou van jou","Jeg elsker deg","Jeg elsker dig","Jag älskar dig","Rakastan sinua","Ég elska þig","Tá grá agam duit","Rwy’n dy garu di","Ma armastan sind","Es tevi mīlu","Aš tave myliu","Мен сені сүйемін","Би чамд хайртай","მიყვარხარ","دوستت دارم","Mwen renmen ou","Ngiyakuthanda","Nakupenda","Ke a go rata","Nalingi yo","Me dɔ wo","Ninakupenda","Aroha ahau ki a koe","Te quiero","Amo-te","Ti voglio bene","Ez ji te hez dikim","بحبك","میں تم سے محبت کرتا ہوں","म तिमीलाई माया गर्छु","Aloha wau iā ʻoe","Ou te alofa ia te oe","Kuyayki","Rohayhu","Nimitztlazohtla","Mon amour","My love","Forever yours"
+];
+const svgNS="http://www.w3.org/2000/svg";
+const rows=document.getElementById("wordRows");
+const ys=[83,101,119,137,155,173,191,209,227,245,263,281,299,317,335,353,371,389,407];
+let cursor=0;
+ys.forEach((y,i)=>{
+  const text=document.createElementNS(svgNS,"text");
+  text.setAttribute("class","wordline");
+  text.setAttribute("x","260");
+  text.setAttribute("y",String(y));
+  text.setAttribute("text-anchor","middle");
+  text.setAttribute("font-size", i<3||i>15 ? "10.5" : "12");
+  // Repeat compact multilingual phrases across each row; heart clip creates a clean silhouette.
+  const line=[];
+  const count= i<3||i>15 ? 5 : 9;
+  for(let j=0;j<count;j++){line.push(phrases[cursor%phrases.length]);cursor++;}
+  text.textContent=line.join("  ·  ");
+  rows.appendChild(text);
+});
+document.getElementById("start").addEventListener("click",()=>{
+  document.getElementById("intro").style.display="none";
+  document.getElementById("stage").classList.add("active");
+  const outline=document.getElementById("heartOutline");
+  outline.style.transition="stroke-dashoffset 2.4s ease, opacity 1s ease";
+  requestAnimationFrame(()=>{outline.style.opacity=".75";outline.style.strokeDashoffset="0";});
+  const lines=[...document.querySelectorAll(".wordline")];
+  lines.forEach((line,i)=>{
+    setTimeout(()=>{
+      line.style.transition="opacity 850ms ease";
+      line.style.opacity="0.94";
+    },900+i*390);
+  });
+  setTimeout(()=>document.getElementById("final").classList.add("show"),900+lines.length*390+1100);
+});
+</script>
+</body>
+</html>
