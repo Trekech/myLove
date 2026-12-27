@@ -1,99 +1,104 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#100914">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#100914">
 <title>Для тебя ❤️</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#100914;color:#ffe5ed;font-family:Georgia,"Times New Roman",serif}
-body{min-height:100svh;background:radial-gradient(ellipse at 50% 42%,#39152d 0,#1b1020 48%,#0c0911 100%);overflow-x:hidden}
-main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 14px calc(28px + env(safe-area-inset-bottom));text-align:center;position:relative}
-.glow{position:fixed;width:min(90vw,560px);aspect-ratio:1;border-radius:50%;background:#ff3c7b;filter:blur(105px);opacity:.13;top:30%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
-h1{font-size:clamp(27px,7vw,42px);font-weight:400;letter-spacing:.035em;margin:0 0 9px;text-shadow:0 0 22px #ff6398}
-.sub{font-size:clamp(13px,3.7vw,16px);color:#e9b9ca;margin:0 0 12px;letter-spacing:.04em}
-#intro{display:flex;flex-direction:column;align-items:center}
-.intro{max-width:330px;line-height:1.65;color:#e9c3d1;font-size:16px;margin:14px 0 22px}
-button{border:1px solid #ff9abb88;border-radius:999px;padding:14px 25px;background:linear-gradient(135deg,#a92c5b,#6e214c);color:white;font:16px Georgia,serif;letter-spacing:.04em;box-shadow:0 8px 35px #ff3c7b30;cursor:pointer}
-button:active{transform:scale(.98)}
-.tiny{font:11px system-ui,sans-serif;color:#a98798;letter-spacing:.12em;text-transform:uppercase;margin-top:13px}
-#stage{display:none;width:100%;align-items:center;flex-direction:column}
-#stage.active{display:flex}
-svg{width:min(96vw,570px);height:auto;max-height:61svh;overflow:visible;filter:drop-shadow(0 0 15px #ff4f8650)}
-#heartOutline{fill:none;stroke:#ff91b8;stroke-width:1.4;opacity:.0;stroke-dasharray:1400;stroke-dashoffset:1400}
-.wordline{font-family:Georgia,"Times New Roman",serif;fill:#ffe0ea;opacity:0;letter-spacing:.5px}
-.final{opacity:0;transform:translateY(8px);transition:opacity 1.8s ease,transform 1.8s ease;margin-top:5px}
-.final.show{opacity:1;transform:translateY(0)}
-.final strong{display:block;font-size:clamp(23px,6vw,34px);font-weight:400;color:#ffd5e2;text-shadow:0 0 18px #ff4f86}
-.final span{display:block;font-size:14px;color:#d7aebe;margin-top:8px;line-height:1.55}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
-</head>
-<body>
-<div class="glow"></div>
-<main>
-<div id="intro">
-  <h1>Для тебя ❤️</h1>
-  <p class="intro">Я приготовил для тебя кое-что особенное.<br>Просто нажми и смотри до самого конца…</p>
-  <button id="start">Открыть моё сердце</button>
-  <div class="tiny">маленький сюрприз только для тебя</div>
-</div>
-<section id="stage" aria-live="polite">
-  <h1>Одно чувство. Тысячи языков.</h1>
-  <p class="sub">И каждое слово — о тебе</p>
-  <svg viewBox="0 0 520 470" role="img" aria-label="Сердце, постепенно заполненное признаниями в любви на разных языках">
-    <defs>
-      <clipPath id="heartClip">
-        <path d="M260 430 C225 398 45 278 45 160 C45 65 165 27 260 135 C355 27 475 65 475 160 C475 278 295 398 260 430Z"/>
-      </clipPath>
-    </defs>
-    <path id="heartOutline" d="M260 430 C225 398 45 278 45 160 C45 65 165 27 260 135 C355 27 475 65 475 160 C475 278 295 398 260 430Z"/>
-    <g clip-path="url(#heartClip)" id="wordRows"></g>
-  </svg>
-  <div class="final" id="final">
-    <strong>Я тебя люблю ❤️</strong>
-    <span>На любом языке. В любой точке мира.<br>В любой вселенной — я выбираю тебя.</span>
-  </div>
-</section>
+:root{color-scheme:dark;--pink:#ff9fc2;--cream:#fff0d9}
+*{box-sizing:border-box}html{background:#0c0710}
+body{margin:0;min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 43%,#48203f 0%,#211020 49%,#0b0710 100%);color:#fff;font-family:Georgia,'Times New Roman',serif}
+main{min-height:100svh;display:grid;place-items:center;padding:clamp(16px,2.5vw,34px) 8px;text-align:center}
+.intro{max-width:760px;animation:rise 1.8s ease both}h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:400;color:#ffe4ef;margin:0 0 18px;text-shadow:0 0 36px #ff6b9c66}
+.intro p{font-size:clamp(1.05rem,2.5vw,1.35rem);line-height:1.8;color:#eacbd9}
+button{margin-top:24px;border:1px solid #ffabc8;background:linear-gradient(135deg,#a92e63,#6e244f);color:white;border-radius:999px;padding:17px 36px;font:inherit;font-size:1.12rem;cursor:pointer;box-shadow:0 0 32px #ff5d9140;transition:transform .35s ease,box-shadow .35s ease}button:hover{transform:translateY(-3px);box-shadow:0 0 48px #ff5d9170}
+.small{font-size:.9rem!important;opacity:.7;margin-top:30px}
+#story{display:none;width:100%;max-width:1500px;margin:auto;opacity:0;animation:storyIn 2.2s ease forwards}
+#story h2{font-size:clamp(1.8rem,4.8vw,3.5rem);font-weight:400;color:#ffe4ef;margin:0 0 10px;text-shadow:0 0 25px #ff78a344}
+.sub{color:#eacbd9;font-size:clamp(1rem,2.1vw,1.25rem);margin:0 0 2px;letter-spacing:.03em}
+.heart-wrap{width:min(99vw,1320px);margin:0 auto;filter:drop-shadow(0 0 20px #ff4d8b50) drop-shadow(0 0 60px #ff4d8b20)}
+svg{display:block;width:100%;height:auto;overflow:visible}.heart-line{font-weight:600;letter-spacing:.18px;fill:url(#letters);filter:drop-shadow(0 0 3px #ff8db7) drop-shadow(0 0 8px #ff609a55)}
+.final{opacity:0;color:#ffe4ef;font-size:clamp(1.2rem,3vw,1.9rem);line-height:1.75;margin:0 auto 24px;max-width:850px;text-shadow:0 0 24px #ff78a344}
+#progress{color:#eacbd9;opacity:.72;font-size:.9rem;letter-spacing:.08em;margin:0 0 4px}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@keyframes storyIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){main{padding:18px 0}.heart-wrap{width:100vw;margin-left:50%;transform:translateX(-50%)}#story h2{padding:0 10px}.sub{padding:0 12px}.heart-line{letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style></head><body><main>
+<section class="intro" id="intro"><h1>Для тебя ❤️</h1><p>Я приготовил для тебя кое-что особенное.<br>Просто нажми и смотри до самого конца…</p><button id="open" type="button">Открыть моё сердце</button><p class="small">маленький сюрприз только для тебя</p></section>
+<section id="story" aria-live="polite"><h2>Одно чувство. Много языков. Одно сердце.</h2><p class="sub">Слова появляются сами — от самого края к самому сердцу</p><div class="heart-wrap"><svg id="heart" viewBox="0 0 1000 900" role="img" aria-label="Большое сердце, постепенно заполняющееся признаниями в любви на разных языках"><defs><linearGradient id="letters" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9fc2"/><stop offset=".42" stop-color="#fff0d9"/><stop offset=".72" stop-color="#ffb6d0"/><stop offset="1" stop-color="#ff6d9f"/></linearGradient></defs><g id="heartRows"></g></svg></div><p id="progress">С любовью, на всех языках мира…</p><p class="final" id="final">Я тебя люблю ❤️<br>На любом языке. В любой точке мира.<br>В любой вселенной — я выбираю тебя.</p></section>
 </main>
 <script>
-const phrases=[
-"Я тебя люблю","I love you","Je t’aime","Te amo","Ti amo","Ich liebe dich","Eu te amo","愛してる","사랑해","我爱你","Я кохаю тебе","Я цябе кахаю","Обичам те","Σ’ αγαπώ","Seni seviyorum","أحبك","אני אוהב אותך","मैं तुमसे प्यार करता हूँ","আমি তোমায় ভালোবাসি","நான் உன்னை காதலிக்கிறேன்","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ","હું તને પ્રેમ કરું છું","ฉันรักคุณ","Anh yêu em","Tôi yêu bạn","Aku cinta kamu","Mahal kita","Kocham cię","Miluji tě","Ľúbim ťa","Ljubim te","Volim te","Te iubesc","Szeretlek","Ik hou van jou","Jeg elsker deg","Jeg elsker dig","Jag älskar dig","Rakastan sinua","Ég elska þig","Tá grá agam duit","Rwy’n dy garu di","Ma armastan sind","Es tevi mīlu","Aš tave myliu","Мен сені сүйемін","Би чамд хайртай","მიყვარხარ","دوستت دارم","Mwen renmen ou","Ngiyakuthanda","Nakupenda","Ke a go rata","Nalingi yo","Me dɔ wo","Ninakupenda","Aroha ahau ki a koe","Te quiero","Amo-te","Ti voglio bene","Ez ji te hez dikim","بحبك","میں تم سے محبت کرتا ہوں","म तिमीलाई माया गर्छु","Aloha wau iā ʻoe","Ou te alofa ia te oe","Kuyayki","Rohayhu","Nimitztlazohtla","Mon amour","My love","Forever yours"
+const phrases = [
+'Я тебя люблю','I love you','Je t’aime','Te amo','Ich liebe dich','Ti amo','Eu te amo','Я кохаю тебе','Я цябе кахаю','Volim te','Ljubim te','Te iubesc','Miluji tě','Ľúbim ťa','Szeretlek','Kocham cię','愛してる','大好きです','사랑해','사랑해요','我爱你','我愛你','Seni seviyorum','Səni sevirəm','Мен сені сүйемін','Ես քեզ սիրում եմ','მიყვარხარ','أحبك','بحبك','אני אוהב אותך','אני אוהבת אותך','دوستت دارم','मुझे तुमसे प्यार है','म तिमीलाई माया गर्छु','நான் உன்னை காதலிக்கிறேன்','నేను నిన్ను ప్రేమిస్తున్నాను','ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ','আমি তোমাকে ভালোবাসি','હું તને પ્રેમ કરું છું','माझं तुझ्यावर प्रेम आहे','ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ','Nakupenda','Ngiyakuthanda','Ek het jou lief','Mo nifẹ rẹ','Mi amas vin','Aloha au iā ʻoe','Ua here vau ia oe','Mwen renmen ou','Ik hou van jou','Jeg elsker dig','Jag älskar dig','Rakastan sinua','Ég elska þig','Tôi yêu bạn','Anh yêu em','Em yêu anh','Mahal kita','Gihigugma tika','Aku cinta kamu','Aku tresna karo kowe','Saya sayang awak','Kuv hlub koj','ฉันรักคุณ','ຂ້ອຍຮັກເຈົ້າ','ខ្ញុំស្រឡាញ់អ្នក','မင်းကိုချစ်တယ်','Ndagukunda','Ndinokuda','Nalingi yo','Te quiero','Te adoro'
 ];
-const svgNS="http://www.w3.org/2000/svg";
-const rows=document.getElementById("wordRows");
-const ys=[83,101,119,137,155,173,191,209,227,245,263,281,299,317,335,353,371,389,407];
-let cursor=0;
-ys.forEach((y,i)=>{
-  const text=document.createElementNS(svgNS,"text");
-  text.setAttribute("class","wordline");
-  text.setAttribute("x","260");
-  text.setAttribute("y",String(y));
-  text.setAttribute("text-anchor","middle");
-  text.setAttribute("font-size", i<3||i>15 ? "10.5" : "12");
-  // Repeat compact multilingual phrases across each row; heart clip creates a clean silhouette.
-  const line=[];
-  const count= i<3||i>15 ? 5 : 9;
-  for(let j=0;j<count;j++){line.push(phrases[cursor%phrases.length]);cursor++;}
-  text.textContent=line.join("  ·  ");
-  rows.appendChild(text);
-});
-document.getElementById("start").addEventListener("click",()=>{
-  document.getElementById("intro").style.display="none";
-  document.getElementById("stage").classList.add("active");
-  const outline=document.getElementById("heartOutline");
-  outline.style.transition="stroke-dashoffset 2.4s ease, opacity 1s ease";
-  requestAnimationFrame(()=>{outline.style.opacity=".75";outline.style.strokeDashoffset="0";});
-  const lines=[...document.querySelectorAll(".wordline")];
-  lines.forEach((line,i)=>{
-    setTimeout(()=>{
-      line.style.transition="opacity 850ms ease";
-      line.style.opacity="0.94";
-    },900+i*390);
-  });
-  setTimeout(()=>document.getElementById("final").classList.add("show"),900+lines.length*390+1100);
-});
-</script>
-</body>
-</html>
+const NS='http://www.w3.org/2000/svg';
+const group=document.getElementById('heartRows');
+// Full multilingual heart: each inset path is typed from the outside toward the center.
+function heartPoint(t,s){const x=16*Math.pow(Math.sin(t),3);const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);return [500+x*25.2*s,430-y*25.2*s];}
+function makePath(scale){let d='';const steps=320;for(let i=0;i<=steps;i++){const [x,y]=heartPoint(Math.PI*2*i/steps,scale);d+=(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)+' ';}return d+'Z';}
+function fontFor(value){
+ if(/[\u0600-\u06FF]/.test(value)) return "'Noto Naskh Arabic','Amiri',serif";
+ if(/[\u0900-\u097F\u0980-\u09FF\u0A00-\u0A7F]/.test(value)) return "'Noto Serif Devanagari','Kohinoor Devanagari',serif";
+ if(/[\u3040-\u30FF]/.test(value)) return "'Noto Serif JP','Yu Mincho',serif";
+ if(/[\uAC00-\uD7AF]/.test(value)) return "'Noto Serif KR','Batang',serif";
+ if(/[\u3400-\u9FFF]/.test(value)) return "'Noto Serif SC','Songti SC',serif";
+ if(/[\u10A0-\u10FF]/.test(value)) return "'Noto Serif Georgian','Sylfaen',serif";
+ if(/[\u0400-\u04FF]/.test(value)) return "'Georgia','Times New Roman',serif";
+ return "'Cormorant Garamond','Georgia','Times New Roman',serif";
+}
+const tracks=[];
+// 15 well-spaced nested contours fill the heart without crowding neighboring lines.
+const count=15;
+for(let i=0;i<count;i++){
+ const scale=1-i*0.058;
+ const path=document.createElementNS(NS,'path');path.setAttribute('id','track'+i);path.setAttribute('d',makePath(scale));group.appendChild(path);
+ const text=document.createElementNS(NS,'text');text.setAttribute('class','heart-line');
+ text.setAttribute('font-size',(i<5?15.2-i*.28:13.8-i*.18).toFixed(1));
+ const tp=document.createElementNS(NS,'textPath');tp.setAttribute('href','#track'+i);tp.setAttribute('startOffset','0');tp.setAttribute('text-anchor','start');text.appendChild(tp);group.appendChild(text);
+ tracks.push({path,tp,text,parts:[],length:0});
+}
+function measure(el){try{return el.getComputedTextLength()}catch(e){return 0}}
+function prepare(){
+ for(const tr of tracks){
+  const pathLength=tr.path.getTotalLength();const parts=[];let index=0;let content='';
+  // Use complete phrases only, with generous separators so neighboring words never collide.
+  while(index<phrases.length*8){
+   const phrase=phrases[index%phrases.length];const addition=(content?'   ·   ':'')+phrase;
+   tr.tp.textContent=content+addition;
+   if(measure(tr.tp)>pathLength-30 && content) break;
+   if(content) parts.push({text:'   ·   ',font:"'Georgia','Times New Roman',serif"});
+   parts.push({text:phrase,font:fontFor(phrase)});content+=addition;index++;
+   if(measure(tr.tp)>=pathLength-30)break;
+  }
+  tr.parts=parts;tr.length=parts.reduce((sum,p)=>sum+p.text.length,0);tr.tp.textContent='';
+  // Create one tspan per phrase so scripts can use a suitable, graceful typeface.
+  tr.spans=parts.map(part=>{const span=document.createElementNS(NS,'tspan');span.setAttribute('font-family',part.font);span.textContent='';tr.tp.appendChild(span);return span;});
+ }
+}
+let started=false;
+function typeTracks(){
+ const total=tracks.reduce((sum,tr)=>sum+tr.length,0);
+ const duration=20000; // Entire journey from the outline to the filled center: about 20 seconds.
+ const start=performance.now();let last=-1;
+ function frame(now){
+  const elapsed=Math.min(duration,now-start);const target=Math.floor(total*elapsed/duration);
+  if(target!==last){last=target;let remaining=target;
+   for(const tr of tracks){let left=remaining;for(let i=0;i<tr.parts.length;i++){const part=tr.parts[i];const visible=Math.max(0,Math.min(part.text.length,left));tr.spans[i].textContent=part.text.slice(0,visible);left-=visible;}remaining=Math.max(0,remaining-tr.length);}
+  }
+  if(elapsed<duration){requestAnimationFrame(frame);}else{
+   document.getElementById('progress').textContent='';
+   const final=document.getElementById('final');final.style.transition='opacity 2.2s ease';final.style.opacity='1';
+  }
+ }
+ requestAnimationFrame(frame);
+}
+let started=false;
+function typeTracks(index=0){
+ if(index>=tracks.length){document.getElementById('progress').textContent='';document.getElementById('final').style.transition='opacity 3.5s ease';document.getElementById('final').style.opacity='1';return;}
+ const tr=tracks[index];const chars=Array.from(tr.content);let n=0;
+ // One character at a time: the line visibly types itself. Outer rings finish before inner rings begin.
+ const baseDelay=index<3?20:15;
+ function tick(){let batch=1;if(n>0&&n%7===0)batch=1;n=Math.min(n+batch,chars.length);tr.tp.textContent=chars.slice(0,n).join('');if(n<chars.length){setTimeout(tick,baseDelay);}else{setTimeout(()=>typeTracks(index+1),180);}}
+ tick();
+}
+document.getElementById('open').addEventListener('click',()=>{if(started)return;started=true;document.getElementById('intro').hidden=true;const story=document.getElementById('story');story.style.display='block';window.scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(()=>{prepare();typeTracks();});});
+</script></body></html>
