@@ -1,662 +1,1231 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Для тебя ❤️</title>
-    <!-- Шрифты с поддержкой кириллицы -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS для адаптивности -->
-    <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>27 марта 2024 · Карта звёздного неба</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Элегантные шрифты: Cormorant Garamond для поэтичных заголовков и Montserrat для лаконичных подписей -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
 
-    <style>
-        /* Базовые стили и глубокий романтический фон */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
+  <style>
+    :root {
+      --bg-page-1: #060a14;
+      --bg-page-2: #0e1628;
+      --poster-bg-1: #070c18;
+      --poster-bg-2: #0c1424;
+      --accent: #e2c275;
+      --accent-soft: rgba(226, 194, 117, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: rgba(248, 250, 252, 0.68);
+      --sky-center: #0c162d;
+      --sky-edge: #040711;
+      --const-line: rgba(226, 194, 117, 0.36);
+      --const-label: rgba(248, 250, 252, 0.68);
+      --star-color: #fffdf7;
+      --rose-accent: #e6b8b8;
+    }
 
-        body, html {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            font-family: 'Montserrat', sans-serif;
-            background: radial-gradient(circle at 50% 40%, #4a152b 0%, #240916 55%, #12040a 100%);
-            color: #fff5f7;
-            user-select: none;
-        }
+    /* Палитра 2: Жемчужный рассвет (тёплый айвори и тёмная бронза) */
+    body.theme-pearl {
+      --bg-page-1: #efeae0;
+      --bg-page-2: #e5dfd3;
+      --poster-bg-1: #fbf8f2;
+      --poster-bg-2: #f4efe4;
+      --accent: #8f6f36;
+      --accent-soft: rgba(143, 111, 54, 0.28);
+      --text-main: #1e2430;
+      --text-muted: rgba(30, 36, 48, 0.66);
+      --sky-center: #19253d;
+      --sky-edge: #090f1b;
+      --const-line: rgba(226, 194, 117, 0.44);
+      --const-label: rgba(248, 250, 252, 0.78);
+      --star-color: #fffdf7;
+      --rose-accent: #d9a7a7;
+    }
 
-        .serif-font {
-            font-family: 'Cormorant Garamond', serif;
-        }
+    /* Палитра 3: Ночной бархат (обсидиан и серебристо-шампанское) */
+    body.theme-velvet {
+      --bg-page-1: #060509;
+      --bg-page-2: #120e17;
+      --poster-bg-1: #0b0910;
+      --poster-bg-2: #14101b;
+      --accent: #e0cfd4;
+      --accent-soft: rgba(224, 207, 212, 0.26);
+      --text-main: #faf5f7;
+      --text-muted: rgba(250, 245, 247, 0.64);
+      --sky-center: #161021;
+      --sky-edge: #060409;
+      --const-line: rgba(224, 207, 212, 0.34);
+      --const-label: rgba(250, 245, 247, 0.66);
+      --star-color: #fff9fb;
+      --rose-accent: #d9a7b0;
+    }
 
-        /* Фоновый холст с частицами боке */
-        #bg-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        /* Контейнеры экранов */
-        .screen {
-            position: fixed;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 10;
-            padding: 1.5rem;
-            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s;
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 20%, var(--bg-page-2), var(--bg-page-1) 75%);
+      color: var(--text-main);
+      transition: background 0.6s ease, color 0.45s ease;
+      overflow-x: hidden;
+    }
 
-        .screen.hidden-screen {
-            opacity: 0;
-            visibility: hidden;
-            transform: scale(1.06);
-            pointer-events: none;
-        }
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
 
-        /* Карточка со стеклянным эффектом (glassmorphism) */
-        .glass-card {
-            background: rgba(255, 228, 236, 0.06);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 192, 203, 0.22);
-            box-shadow:
-                0 20px 50px rgba(0, 0, 0, 0.45),
-                inset 0 0 30px rgba(255, 182, 193, 0.08);
-            border-radius: 2rem;
-            max-width: 520px;
-            width: 100%;
-            padding: 2.5rem 2rem;
-            text-align: center;
-            animation: cardFloat 6s ease-in-out infinite;
-        }
+    .font-meta {
+      font-family: 'Montserrat', sans-serif;
+    }
 
-        @keyframes cardFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
+    /* =========================
+       ЭКРАН 1: ВХОДНОЙ (INTRO)
+       ========================= */
+    #introScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, #111c33 0%, #060a14 68%, #03050b 100%);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.9s;
+      overflow: hidden;
+    }
 
-        /* Плавное появление строк текста */
-        .fade-line {
-            opacity: 0;
-            transform: translateY(14px);
-            transition: opacity 1.4s ease, transform 1.4s ease;
-        }
+    #introScreen.is-hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
 
-        .fade-line.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    .intro-glow {
+      position: absolute;
+      width: min(72vw, 560px);
+      height: min(72vw, 560px);
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(226, 194, 117, 0.11) 0%, rgba(226, 194, 117, 0.03) 45%, transparent 72%);
+      pointer-events: none;
+      filter: blur(22px);
+      animation: breathe 8s ease-in-out infinite;
+    }
 
-        /* Нежная пульсирующая кнопка */
-        .glow-btn {
-            background: linear-gradient(135deg, #e11d48 0%, #fb7185 50%, #be123c 100%);
-            background-size: 200% 200%;
-            border: 1px solid rgba(255, 228, 236, 0.45);
-            box-shadow: 0 0 25px rgba(244, 63, 94, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            animation: pulseGlow 2.8s ease-in-out infinite, gradientShift 5s ease infinite;
-        }
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
 
-        .glow-btn:hover {
-            transform: scale(1.04);
-            box-shadow: 0 0 35px rgba(251, 113, 133, 0.75);
-        }
+    /* Плавное появление поэтических фраз */
+    .intro-phrase {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-        .glow-btn:active {
-            transform: scale(0.97);
-        }
+    .intro-phrase.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-        @keyframes pulseGlow {
-            0%, 100% {
-                box-shadow: 0 0 20px rgba(244, 63, 94, 0.4), 0 0 0 0 rgba(251, 113, 133, 0.35);
-            }
-            50% {
-                box-shadow: 0 0 35px rgba(251, 113, 133, 0.7), 0 0 0 12px rgba(251, 113, 133, 0);
-            }
-        }
+    /* Кнопка входа */
+    .enter-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.95rem 2.3rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(226, 194, 117, 0.55);
+      background: rgba(226, 194, 117, 0.08);
+      color: #f8fafc;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+    .enter-btn:hover {
+      background: rgba(226, 194, 117, 0.18);
+      border-color: rgba(226, 194, 117, 0.95);
+      box-shadow: 0 0 32px rgba(226, 194, 117, 0.22);
+      transform: translateY(-2px);
+    }
 
-        /* Холст для сердца из слов */
-        #heart-canvas {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
+    .enter-btn:active {
+      transform: translateY(0);
+    }
 
-        /* Финальная подпись под сердцем */
-        .final-caption {
-            position: fixed;
-            bottom: 2.2rem;
-            left: 50%;
-            transform: translateX(-50%) translateY(18px);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 1.6s ease, transform 1.6s ease;
-            text-align: center;
-            width: 90%;
-            max-width: 480px;
-            z-index: 20;
-        }
+    /* =========================
+       ЭКРАН 2: КАРТА (POSTER)
+       ========================= */
+    #mapScreen {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.975) translateY(12px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-        .final-caption.visible {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-            pointer-events: auto;
-        }
+    #mapScreen.is-visible {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
 
-        .replay-btn {
-            background: rgba(255, 228, 236, 0.1);
-            border: 1px solid rgba(255, 192, 203, 0.3);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            transition: all 0.3s ease;
-        }
+    .poster-frame {
+      background: linear-gradient(180deg, var(--poster-bg-1) 0%, var(--poster-bg-2) 100%);
+      border: 1px solid var(--accent-soft);
+      box-shadow:
+        0 32px 84px rgba(0, 0, 0, 0.5),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+      transition: background 0.55s ease, border-color 0.45s ease;
+    }
 
-        .replay-btn:hover {
-            background: rgba(255, 182, 193, 0.22);
-            transform: translateY(-2px);
-        }
+    .poster-inner-border {
+      border: 1px solid var(--accent-soft);
+    }
 
-        /* Адаптация для маленьких экранов */
-        @media (max-width: 480px) {
-            .glass-card {
-                padding: 2rem 1.4rem;
-                border-radius: 1.6rem;
-            }
-            .final-caption {
-                bottom: 1.4rem;
-            }
-        }
-    </style>
+    .glass-panel {
+      background: rgba(10, 15, 28, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(226, 194, 117, 0.26);
+      color: #f8fafc;
+    }
+
+    .control-input {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .control-input:focus {
+      outline: none;
+      border-color: #e2c275;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .corner-sparkle {
+      color: var(--accent);
+      opacity: 0.72;
+    }
+
+    /* Печать */
+    @media print {
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      #introScreen,
+      .no-print {
+        display: none !important;
+      }
+      #mapScreen {
+        opacity: 1 !important;
+        transform: none !important;
+        min-height: auto !important;
+      }
+      .poster-frame {
+        box-shadow: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="theme-midnight">
 
-    <!-- Фоновые частицы боке -->
-    <canvas id="bg-canvas"></canvas>
+  <!-- =========================================================
+       ЭКРАН 1: ВХОДНОЙ ЭКРАН С ПОЭТИЧЕСКИМИ ФРАЗАМИ
+       ========================================================= -->
+  <section id="introScreen" aria-label="Вступление">
+    <!-- Фоновое звёздное небо -->
+    <canvas id="introStarsCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+    <div class="intro-glow"></div>
 
-    <!-- ЭКРАН 1: Незавершённое признание -->
-    <section id="screen-intro" class="screen">
-        <div class="glass-card">
-            <div class="mb-5 text-rose-300/80 text-2xl sm:text-3xl tracking-widest fade-line" id="line-0">
-                ✦ &nbsp;❤️&nbsp; ✦
-            </div>
+    <div class="relative z-10 max-w-xl px-6 text-center flex flex-col items-center">
+      <!-- Небольшая золотая искра -->
+      <div id="phraseSparkle" class="intro-phrase mb-7 text-[#e2c275]">
+        <svg class="w-5 h-5 mx-auto opacity-85" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z"/>
+        </svg>
+      </div>
 
-            <h1 class="serif-font text-2xl sm:text-3xl md:text-4xl font-semibold text-rose-50 leading-snug mb-5 fade-line" id="line-1">
-                Знаешь, иногда мне кажется...
-            </h1>
+      <!-- Последовательность нежных фраз -->
+      <p id="phrase1" class="intro-phrase font-serif-display italic text-xl sm:text-2xl text-white/75 mb-5">
+        Есть дни, которые навсегда меняют нашу вселенную...
+      </p>
 
-            <p class="text-sm sm:text-base text-rose-100/85 font-light leading-relaxed mb-4 fade-line" id="line-2">
-                что в этом мире просто не существует слов, чтобы полностью описать, как сильно ты мне дорога и как много ты для меня значишь...
-            </p>
+      <h2 id="phrase2" class="intro-phrase font-serif-display text-3xl sm:text-5xl font-medium leading-[1.2] text-[#f8fafc] mb-5">
+        27 марта 2024 года ты подарила нам самое большое чудо.
+      </h2>
 
-            <p class="serif-font italic text-lg sm:text-xl text-rose-200/95 leading-relaxed mb-8 fade-line" id="line-3">
-                Но я всё равно попробую сказать тебе кое-что очень важное...
-            </p>
+      <p id="phrase3" class="intro-phrase font-serif-display italic text-xl sm:text-2xl text-white/75 mb-12">
+        Спасибо тебе за нашу дочь, за твою нежность и за этот свет.
+      </p>
 
-            <div class="fade-line" id="line-4">
-                <button id="open-btn" class="glow-btn text-white font-medium text-sm sm:text-base tracking-wide px-8 py-3.5 rounded-full cursor-pointer">
-                    Открыть продолжение ❤️
-                </button>
-            </div>
+      <!-- Кнопка перехода к карте -->
+      <div id="phraseBtn" class="intro-phrase">
+        <button id="openMapBtn" class="enter-btn" type="button">
+          <span>Открыть небо</span>
+          <svg class="w-4 h-4 text-[#e2c275]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ЭКРАН 2: ПОСТЕР С КАРТОЙ ЗВЁЗДНОГО НЕБА
+       ========================================================= -->
+  <div id="mapScreen" class="py-6 px-3 sm:py-10 sm:px-6">
+
+    <!-- Кнопка настроек (правый верхний угол) -->
+    <div class="no-print fixed top-4 right-4 z-40">
+      <button
+        id="toggleSettingsBtn"
+        type="button"
+        class="glass-panel flex items-center gap-2 px-4 py-2.5 rounded-full text-[11px] font-meta tracking-[0.18em] uppercase hover:border-[#e2c275] transition-all shadow-lg cursor-pointer"
+        aria-label="Открыть настройки"
+      >
+        <svg class="w-4 h-4 text-[#e2c275]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
+        </svg>
+        <span>Настроить</span>
+      </button>
+    </div>
+
+    <!-- Выдвижная панель настроек -->
+    <aside
+      id="settingsPanel"
+      class="no-print glass-panel fixed top-16 right-4 z-40 w-[290px] max-w-[calc(100vw-2rem)] rounded-2xl p-4 shadow-2xl opacity-0 pointer-events-none translate-y-2 transition-all duration-300"
+      aria-label="Панель настроек"
+    >
+      <div class="flex items-center justify-between mb-3 pb-2 border-b border-white/10">
+        <span class="font-meta text-[10px] uppercase tracking-[0.22em] text-[#e2c275]">Настройки</span>
+        <button
+          id="closeSettingsBtn"
+          type="button"
+          class="text-white/60 hover:text-white transition p-1 cursor-pointer"
+          aria-label="Закрыть настройки"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <!-- Заголовок / Посвящение жене -->
+        <div>
+          <label for="inputTitle" class="block text-white/70 mb-1.5 font-meta uppercase tracking-wider text-[10px]">Заголовок</label>
+          <input
+            id="inputTitle"
+            type="text"
+            value="Небо, под которым ты подарила нам чудо"
+            class="control-input w-full rounded-xl px-3 py-2 text-xs"
+          />
         </div>
-    </section>
 
-    <!-- ЭКРАН 2: Анимированное сердце из слов -->
-    <section id="screen-heart" class="screen hidden-screen p-0">
-        <canvas id="heart-canvas"></canvas>
+        <!-- Посвящение -->
+        <div>
+          <label for="inputDedication" class="block text-white/70 mb-1.5 font-meta uppercase tracking-wider text-[10px]">Посвящение</label>
+          <textarea
+            id="inputDedication"
+            rows="2"
+            class="control-input w-full rounded-xl px-3 py-2 text-xs resize-none"
+          >Спасибо за каждый миг нашей семьи. Люблю тебя бесконечно.</textarea>
+        </div>
 
-        <div id="final-caption" class="final-caption">
-            <p class="serif-font italic text-xl sm:text-2xl text-rose-100 drop-shadow-[0_2px_12px_rgba(244,63,94,0.6)] mb-3">
-                На всех языках мира — только тебе ❤️
-            </p>
-            <button id="replay-btn" class="replay-btn text-rose-100/90 text-xs sm:text-sm px-5 py-2 rounded-full cursor-pointer">
-                Повторить ✨
+        <!-- Координаты (без города и без времени) -->
+        <div>
+          <label for="inputCoords" class="block text-white/70 mb-1.5 font-meta uppercase tracking-wider text-[10px]">Координаты</label>
+          <input
+            id="inputCoords"
+            type="text"
+            value="46.4825° N · 30.7233° E"
+            class="control-input w-full rounded-xl px-3 py-2 text-xs font-mono"
+          />
+        </div>
+
+        <!-- Слои карты -->
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-white/5 px-3 py-2 rounded-xl border border-white/10">
+            <input id="toggleLines" type="checkbox" checked class="accent-[#e2c275]" />
+            <span class="text-[11px]">Созвездия</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-white/5 px-3 py-2 rounded-xl border border-white/10">
+            <input id="toggleLabels" type="checkbox" checked class="accent-[#e2c275]" />
+            <span class="text-[11px]">Подписи</span>
+          </label>
+        </div>
+
+        <!-- Палитры -->
+        <div>
+          <label class="block text-white/70 mb-2 font-meta uppercase tracking-wider text-[10px]">Палитра</label>
+          <div class="space-y-1.5">
+            <button
+              type="button"
+              data-theme="midnight"
+              class="theme-btn w-full flex items-center justify-between px-3 py-2 rounded-xl border border-[#e2c275]/70 bg-white/10 text-left transition cursor-pointer"
+            >
+              <span>Полуночное золото</span>
+              <span class="flex gap-1">
+                <span class="w-3 h-3 rounded-full bg-[#070c18] border border-white/30"></span>
+                <span class="w-3 h-3 rounded-full bg-[#e2c275]"></span>
+              </span>
             </button>
+            <button
+              type="button"
+              data-theme="pearl"
+              class="theme-btn w-full flex items-center justify-between px-3 py-2 rounded-xl border border-white/10 bg-white/5 text-left transition cursor-pointer"
+            >
+              <span>Жемчужный рассвет</span>
+              <span class="flex gap-1">
+                <span class="w-3 h-3 rounded-full bg-[#fbf8f2] border border-black/20"></span>
+                <span class="w-3 h-3 rounded-full bg-[#8f6f36]"></span>
+              </span>
+            </button>
+            <button
+              type="button"
+              data-theme="velvet"
+              class="theme-btn w-full flex items-center justify-between px-3 py-2 rounded-xl border border-white/10 bg-white/5 text-left transition cursor-pointer"
+            >
+              <span>Ночной бархат</span>
+              <span class="flex gap-1">
+                <span class="w-3 h-3 rounded-full bg-[#0b0910] border border-white/30"></span>
+                <span class="w-3 h-3 rounded-full bg-[#e0cfd4]"></span>
+              </span>
+            </button>
+          </div>
         </div>
-    </section>
 
-    <script>
-        /* ==========================================================================
-           1. ФОНОВАЯ АНИМАЦИЯ МЯГКИХ ЧАСТИЦ БОКЕ (ПЫЛЬЦА / ОГОНЬКИ)
-           ========================================================================== */
-        const bgCanvas = document.getElementById('bg-canvas');
-        const bgCtx = bgCanvas.getContext('2d');
-        let bgWidth, bgHeight;
-        let bokehParticles = [];
+        <!-- Действия -->
+        <div class="pt-2 border-t border-white/10 flex flex-col gap-2">
+          <button
+            id="downloadBtn"
+            type="button"
+            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#d4b062] to-[#ebd28e] text-[#090d16] font-meta font-medium uppercase tracking-wider text-[11px] shadow-md hover:brightness-105 transition cursor-pointer"
+          >
+            Скачать постер (PNG)
+          </button>
+          <button
+            id="replayIntroBtn"
+            type="button"
+            class="w-full py-2 rounded-xl bg-white/5 border border-white/15 text-white/90 font-meta uppercase tracking-wider text-[10px] hover:bg-white/10 transition cursor-pointer"
+          >
+            К вступлению
+          </button>
+          <button
+            id="printBtn"
+            type="button"
+            class="w-full py-2 rounded-xl bg-transparent border border-white/10 text-white/65 font-meta uppercase tracking-wider text-[10px] hover:text-white hover:bg-white/5 transition cursor-pointer"
+          >
+            Распечатать
+          </button>
+        </div>
+      </div>
+    </aside>
 
-        function resizeBgCanvas() {
-            bgWidth = bgCanvas.width = window.innerWidth;
-            bgHeight = bgCanvas.height = window.innerHeight;
-        }
+    <!-- Главный постер -->
+    <main class="w-full max-w-[660px] mx-auto">
+      <div id="posterCard" class="poster-frame rounded-2xl p-4 sm:p-7 relative">
+        <!-- Внутренняя галерейная рамка -->
+        <div class="poster-inner-border rounded-xl px-5 py-8 sm:px-10 sm:py-12 flex flex-col items-center text-center relative">
 
-        function initBokeh() {
-            bokehParticles = [];
-            const count = Math.min(45, Math.floor((window.innerWidth * window.innerHeight) / 18000));
-            const colors = [
-                'rgba(255, 182, 193, ',
-                'rgba(251, 113, 133, ',
-                'rgba(254, 215, 226, ',
-                'rgba(244, 162, 180, ',
-                'rgba(255, 235, 205, '
-            ];
-            for (let i = 0; i < count; i++) {
-                bokehParticles.push({
-                    x: Math.random() * bgWidth,
-                    y: Math.random() * bgHeight,
-                    r: Math.random() * 18 + 3,
-                    vx: (Math.random() - 0.5) * 0.25,
-                    vy: -Math.random() * 0.35 - 0.08,
-                    baseAlpha: Math.random() * 0.16 + 0.04,
-                    phase: Math.random() * Math.PI * 2,
-                    color: colors[Math.floor(Math.random() * colors.length)]
-                });
-            }
-        }
+          <!-- Деликатные угловые звёздочки -->
+          <svg class="corner-sparkle w-3.5 h-3.5 absolute top-3.5 left-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z"/>
+          </svg>
+          <svg class="corner-sparkle w-3.5 h-3.5 absolute top-3.5 right-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z"/>
+          </svg>
+          <svg class="corner-sparkle w-3.5 h-3.5 absolute bottom-3.5 left-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z"/>
+          </svg>
+          <svg class="corner-sparkle w-3.5 h-3.5 absolute bottom-3.5 right-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z"/>
+          </svg>
 
-        function animateBokeh(time) {
-            bgCtx.clearRect(0, 0, bgWidth, bgHeight);
+          <!-- Верхняя микро-подпись -->
+          <p class="font-meta text-[9px] sm:text-[10px] tracking-[0.38em] uppercase mb-5 sm:mb-7" style="color: var(--accent);">
+            Карта звёздного неба
+          </p>
 
-            for (const p of bokehParticles) {
-                p.x += p.vx;
-                p.y += p.vy;
+          <!-- Круглый холст звёздной карты -->
+          <div class="relative w-full max-w-[430px] aspect-square mx-auto mb-7 sm:mb-9">
+            <canvas id="starMapCanvas" class="w-full h-full block rounded-full"></canvas>
+          </div>
 
-                if (p.y + p.r < 0) {
-                    p.y = bgHeight + p.r;
-                    p.x = Math.random() * bgWidth;
-                }
-                if (p.x + p.r < 0) p.x = bgWidth + p.r;
-                if (p.x - p.r > bgWidth) p.x = -p.r;
+          <!-- Разделитель с искрой -->
+          <div class="flex items-center justify-center gap-3 w-36 mb-5 sm:mb-6">
+            <span class="h-px flex-1" style="background: var(--accent-soft);"></span>
+            <svg class="w-3 h-3" style="color: var(--accent);" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/>
+            </svg>
+            <span class="h-px flex-1" style="background: var(--accent-soft);"></span>
+          </div>
 
-                const alpha = p.baseAlpha * (0.65 + 0.35 * Math.sin(time * 0.001 + p.phase));
-                const grad = bgCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-                grad.addColorStop(0, p.color + alpha + ')');
-                grad.addColorStop(1, p.color + '0)');
+          <!-- Заголовок -->
+          <h1
+            id="posterTitle"
+            class="font-serif-display text-[28px] sm:text-[38px] font-medium leading-[1.15] tracking-wide mb-3"
+            style="color: var(--text-main);"
+          >
+            Небо, под которым ты подарила нам чудо
+          </h1>
 
-                bgCtx.fillStyle = grad;
-                bgCtx.beginPath();
-                bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                bgCtx.fill();
-            }
+          <!-- Посвящение -->
+          <p
+            id="posterDedication"
+            class="font-serif-display italic text-base sm:text-lg max-w-md mb-6 sm:mb-7 leading-relaxed"
+            style="color: var(--text-muted);"
+          >
+            Спасибо за каждый миг нашей семьи. Люблю тебя бесконечно.
+          </p>
 
-            requestAnimationFrame(animateBokeh);
-        }
+          <!-- Только дата и координаты (без города и без времени) -->
+          <div class="space-y-1.5">
+            <p
+              class="font-meta text-[11px] sm:text-xs font-medium tracking-[0.28em] uppercase"
+              style="color: var(--accent);"
+            >
+              27 МАРТА 2024
+            </p>
+            <p
+              id="posterCoords"
+              class="font-meta text-[10px] sm:text-[11px] tracking-[0.28em] uppercase"
+              style="color: var(--text-muted);"
+            >
+              46.4825° N · 30.7233° E
+            </p>
+          </div>
 
-        /* ==========================================================================
-           2. ПОЯВЛЕНИЕ ТЕКСТА НА ПЕРВОМ ЭКРАНЕ
-           ========================================================================== */
-        function playIntroText() {
-            const ids = ['line-0', 'line-1', 'line-2', 'line-3', 'line-4'];
-            ids.forEach((id, index) => {
-                const el = document.getElementById(id);
-                if (el) {
-                    setTimeout(() => {
-                        el.classList.add('visible');
-                    }, 350 + index * 700);
-                }
-            });
-        }
+        </div>
+      </div>
 
-        /* ==========================================================================
-           3. ДАННЫЕ И НАСТРОЙКИ ДЛЯ СЕРДЦА ИЗ СЛОВ
-           ========================================================================== */
-        const heartCanvas = document.getElementById('heart-canvas');
-        const hCtx = heartCanvas.getContext('2d');
-        const finalCaption = document.getElementById('final-caption');
+      <!-- Быстрая кнопка скачивания под постером -->
+      <div class="no-print mt-5 flex flex-wrap items-center justify-center gap-3">
+        <button
+          id="quickDownloadBtn"
+          type="button"
+          class="glass-panel flex items-center gap-2 px-5 py-2.5 rounded-full text-[11px] font-meta tracking-[0.18em] uppercase hover:border-[#e2c275] transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-[#e2c275]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          <span>Скачать PNG</span>
+        </button>
+        <span id="toastMsg" class="text-[11px] font-meta tracking-wider opacity-0 transition-opacity duration-300" style="color: var(--accent);">
+          Постер сохранён
+        </span>
+      </div>
+    </main>
+  </div>
 
-        let hWidth, hHeight;
-        let heartWords = [];
-        let heartAnimId = null;
-        let heartStartTime = 0;
-        let captionShown = false;
+  <script>
+    /**
+     * Состояние приложения.
+     * Все названия городов и любое время полностью исключены из интерфейса и экспорта.
+     */
+    const STATE = {
+      title: 'Небо, под которым ты подарила нам чудо',
+      dedication: 'Спасибо за каждый миг нашей семьи. Люблю тебя бесконечно.',
+      coords: '46.4825° N · 30.7233° E',
+      showLines: true,
+      showLabels: true,
+      theme: 'midnight'
+    };
 
-        const lovePhrases = [
-            "Я тебя люблю", "I love you", "Je t'aime", "Te amo", "Ti amo",
-            "Ich liebe dich", "愛してる", "사랑해", "我爱你", "Я тебе кохаю",
-            "Kocham cię", "Seni seviyorum", "Eu te amo", "Ik hou van jou",
-            "Jeg elsker dig", "Jag älskar dig", "Rakastan sinua", "Miluji tě",
-            "Szeretlek", "Te iubesc", "Σ' αγαπώ", "أحبك", "אני אוהב אותך",
-            "मैं तुमसे प्यार करता हूँ", "Mahal kita", "Aku cinta kamu", "Anh yêu em"
-        ];
+    const THEMES = {
+      midnight: {
+        posterBg1: '#070c18',
+        posterBg2: '#0c1424',
+        skyCenter: '#0d1831',
+        skyEdge: '#040711',
+        accent: '#e2c275',
+        accentSoft: 'rgba(226, 194, 117, 0.3)',
+        textMain: '#f8fafc',
+        textMuted: 'rgba(248, 250, 252, 0.68)',
+        constLine: 'rgba(226, 194, 117, 0.36)',
+        constLabel: 'rgba(248, 250, 252, 0.68)',
+        starColor: '#fffdf7',
+        ecliptic: 'rgba(226, 194, 117, 0.16)',
+        rose: '#e6b8b8'
+      },
+      pearl: {
+        posterBg1: '#fbf8f2',
+        posterBg2: '#f4efe4',
+        skyCenter: '#1b2740',
+        skyEdge: '#0a101d',
+        accent: '#8f6f36',
+        accentSoft: 'rgba(143, 111, 54, 0.3)',
+        textMain: '#1e2430',
+        textMuted: 'rgba(30, 36, 48, 0.66)',
+        constLine: 'rgba(226, 194, 117, 0.44)',
+        constLabel: 'rgba(248, 250, 252, 0.78)',
+        starColor: '#fffdf7',
+        ecliptic: 'rgba(226, 194, 117, 0.22)',
+        rose: '#d9a7a7'
+      },
+      velvet: {
+        posterBg1: '#0b0910',
+        posterBg2: '#14101b',
+        skyCenter: '#171024',
+        skyEdge: '#060409',
+        accent: '#e0cfd4',
+        accentSoft: 'rgba(224, 207, 212, 0.3)',
+        textMain: '#faf5f7',
+        textMuted: 'rgba(250, 245, 247, 0.64)',
+        constLine: 'rgba(224, 207, 212, 0.35)',
+        constLabel: 'rgba(250, 245, 247, 0.68)',
+        starColor: '#fff9fb',
+        ecliptic: 'rgba(224, 207, 212, 0.18)',
+        rose: '#e8c0c8'
+      }
+    };
 
-        const textColors = [
-            "#ffe4e6", "#fecdd3", "#fda4af", "#fb7185", "#f43f5e", "#fbcfe8", "#f9a8d4"
-        ];
+    // Фиксированный расчёт неба для 27 марта 2024 года (северное полушарие, ~46.5° N)
+    const FIXED_LST = 11.92;
+    const OBSERVER_LAT_RAD = 46.4825 * Math.PI / 180;
 
-        function resizeHeartCanvas() {
-            hWidth = heartCanvas.width = window.innerWidth;
-            hHeight = heartCanvas.height = window.innerHeight;
-        }
+    // Каталог основных звёзд созвездий конца марта
+    const STAR_CATALOG = {
+      // Малая Медведица
+      polaris: { ra: 2.53, dec: 89.26, mag: 2.0 },
+      kochab: { ra: 14.85, dec: 74.16, mag: 2.1 },
+      pherkad: { ra: 15.35, dec: 71.83, mag: 3.0 },
+      yildun: { ra: 17.54, dec: 86.59, mag: 4.3 },
+      eps_umi: { ra: 16.77, dec: 82.04, mag: 4.2 },
+      zeta_umi: { ra: 15.73, dec: 77.79, mag: 4.3 },
+      eta_umi: { ra: 16.29, dec: 75.75, mag: 4.9 },
 
-        // Параметрическое уравнение сердца
-        function heartPoint(t) {
-            const x = 16 * Math.pow(Math.sin(t), 3);
-            const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-            return { x, y };
-        }
+      // Большая Медведица
+      dubhe: { ra: 11.06, dec: 61.75, mag: 1.8 },
+      merak: { ra: 11.03, dec: 56.38, mag: 2.4 },
+      phecda: { ra: 11.90, dec: 53.69, mag: 2.4 },
+      megrez: { ra: 12.26, dec: 57.03, mag: 3.3 },
+      alioth: { ra: 12.90, dec: 55.96, mag: 1.8 },
+      mizar: { ra: 13.40, dec: 54.93, mag: 2.2 },
+      alkaid: { ra: 13.79, dec: 49.31, mag: 1.9 },
 
-        /* ==========================================================================
-           4. ГЕНЕРАЦИЯ И АНИМАЦИЯ СЕРДЦА
-           ========================================================================== */
-        // Генерация точек для контура (Фаза 1 — по длине дуги) и заполнения (Фаза 2 — равномерная сетка)
-        function generateHeartWords() {
-            heartWords = [];
-            const minDim = Math.min(hWidth, hHeight);
-            const isMobile = hWidth < 600;
-            // Масштаб сердца, чтобы идеально помещалось на мобильном и десктопе
-            const baseScale = isMobile ? (minDim * 0.0255) : (minDim * 0.024);
-            const baseFontSize = isMobile ? Math.max(9, minDim * 0.024) : Math.max(11.5, minDim * 0.0185);
+      // Кассиопея
+      caph: { ra: 0.15, dec: 59.15, mag: 2.3 },
+      schedar: { ra: 0.67, dec: 56.54, mag: 2.2 },
+      gamma_cas: { ra: 0.95, dec: 60.72, mag: 2.2 },
+      ruchbah: { ra: 1.43, dec: 60.24, mag: 2.7 },
+      segin: { ra: 1.91, dec: 63.67, mag: 3.4 },
 
-            let phraseIdx = 0;
-            const nextPhrase = () => {
-                const text = lovePhrases[phraseIdx % lovePhrases.length];
-                phraseIdx++;
-                return text;
-            };
-            const pickColor = (isContour) => {
-                if (isContour) {
-                    const c = ["#fff1f2", "#fecdd3", "#fda4af", "#fb7185"];
-                    return c[Math.floor(Math.random() * c.length)];
-                }
-                return textColors[Math.floor(Math.random() * textColors.length)];
-            };
+      // Лев
+      regulus: { ra: 10.14, dec: 11.97, mag: 1.4 },
+      eta_leo: { ra: 10.12, dec: 16.76, mag: 3.5 },
+      algieba: { ra: 10.33, dec: 19.84, mag: 2.0 },
+      adhafera: { ra: 10.28, dec: 23.42, mag: 3.4 },
+      rasalas: { ra: 9.88, dec: 26.01, mag: 3.9 },
+      zosma: { ra: 11.24, dec: 20.52, mag: 2.6 },
+      chertan: { ra: 11.24, dec: 15.43, mag: 3.3 },
+      denebola: { ra: 11.82, dec: 14.57, mag: 2.1 },
 
-            // Вспомогательная функция проверки, находится ли точка внутри полигона сердца (Ray-Casting)
-            const samplesCount = 360;
-            const rawPts = [];
-            let cumLen = [0];
-            for (let i = 0; i <= samplesCount; i++) {
-                const t = (i / samplesCount) * Math.PI * 2;
-                const pt = heartPoint(t);
-                const sx = pt.x * baseScale;
-                const sy = pt.y * baseScale;
-                rawPts.push({ x: sx, y: sy });
-                if (i > 0) {
-                    const dx = sx - rawPts[i - 1].x;
-                    const dy = sy - rawPts[i - 1].y;
-                    cumLen.push(cumLen[i - 1] + Math.hypot(dx, dy));
-                }
-            }
-            const totalPerimeter = cumLen[cumLen.length - 1];
+      // Волопас
+      arcturus: { ra: 14.26, dec: 19.18, mag: 0.0 },
+      izar: { ra: 14.75, dec: 27.07, mag: 2.4 },
+      muphrid: { ra: 13.91, dec: 18.40, mag: 2.7 },
+      seginus: { ra: 14.53, dec: 38.31, mag: 3.0 },
+      nekkar: { ra: 15.03, dec: 40.39, mag: 3.5 },
+      rho_boo: { ra: 14.53, dec: 30.37, mag: 3.6 },
 
-            function isInsideHeart(px, py, polygon) {
-                let inside = false;
-                for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
-                    const xi = polygon[i].x, yi = polygon[i].y;
-                    const xj = polygon[j].x, yj = polygon[j].y;
-                    const intersect = ((yi > py) !== (yj > py)) &&
-                        (px < (xj - xi) * (py - yi) / (yj - yi) + xi);
-                    if (intersect) inside = !inside;
-                }
-                return inside;
-            }
+      // Дева
+      spica: { ra: 13.42, dec: -11.16, mag: 1.0 },
+      porrima: { ra: 12.69, dec: -1.45, mag: 2.7 },
+      vindemiatrix: { ra: 13.04, dec: 10.96, mag: 2.8 },
+      auva: { ra: 12.93, dec: 3.40, mag: 3.4 },
+      heze: { ra: 13.58, dec: -0.60, mag: 3.4 },
 
-            // Функция получения точки на контуре по пройденной длине дуги
-            function getPointAtLength(targetLen) {
-                let low = 0, high = cumLen.length - 1;
-                while (low < high) {
-                    const mid = (low + high) >> 1;
-                    if (cumLen[mid] < targetLen) low = mid + 1;
-                    else high = mid;
-                }
-                const idx = Math.max(1, low);
-                const segLen = cumLen[idx] - cumLen[idx - 1];
-                const frac = segLen > 0 ? (targetLen - cumLen[idx - 1]) / segLen : 0;
-                const p0 = rawPts[idx - 1];
-                const p1 = rawPts[idx];
-                return {
-                    x: p0.x + (p1.x - p0.x) * frac,
-                    y: p0.y + (p1.y - p0.y) * frac
-                };
-            }
+      // Близнецы
+      castor: { ra: 7.58, dec: 31.89, mag: 1.6 },
+      pollux: { ra: 7.76, dec: 28.03, mag: 1.1 },
+      alhena: { ra: 6.63, dec: 16.40, mag: 1.9 },
+      wasat: { ra: 7.34, dec: 21.98, mag: 3.5 },
+      mebsuta: { ra: 6.73, dec: 25.13, mag: 3.0 },
+      tejat: { ra: 6.38, dec: 22.51, mag: 2.9 },
 
-            // --- ФАЗА 1: КОНТУР СЕРДЦА ПО ДЛИНЕ ДУГИ (0.2s — 4.6s) ---
-            // Строго равноудалённые точки — никаких скоплений внизу и в ложбинке!
-            const contourCount = isMobile ? 28 : 34;
-            const contourStart = 200;
-            const contourDuration = 4400;
+      // Возничий
+      capella: { ra: 5.28, dec: 46.00, mag: 0.1 },
+      menkalinan: { ra: 5.99, dec: 44.95, mag: 1.9 },
+      mahasim: { ra: 5.99, dec: 37.21, mag: 2.6 },
+      elnath: { ra: 5.44, dec: 28.61, mag: 1.7 },
+      hassaleh: { ra: 4.95, dec: 33.17, mag: 2.7 },
 
-            for (let i = 0; i < contourCount; i++) {
-                const dist = (i / contourCount) * totalPerimeter;
-                const pt = getPointAtLength(dist);
+      // Орион
+      betelgeuse: { ra: 5.92, dec: 7.41, mag: 0.4 },
+      bellatrix: { ra: 5.42, dec: 6.35, mag: 1.6 },
+      alnilam: { ra: 5.60, dec: -1.20, mag: 1.7 },
+      alnitak: { ra: 5.68, dec: -1.94, mag: 1.8 },
+      mintaka: { ra: 5.53, dec: -0.30, mag: 2.2 },
+      rigel: { ra: 5.24, dec: -8.20, mag: 0.1 },
+      saiph: { ra: 5.80, dec: -9.67, mag: 2.1 }
+    };
 
-                heartWords.push({
-                    text: nextPhrase(),
-                    nx: pt.x,
-                    ny: pt.y,
-                    fontSize: baseFontSize * (0.95 + Math.random() * 0.1),
-                    color: pickColor(true),
-                    isContour: true,
-                    appearTime: contourStart + (i / contourCount) * contourDuration,
-                    fadeDuration: 750,
-                    angle: 0,
-                    glow: 12
-                });
-            }
+    const CONSTELLATIONS = [
+      {
+        name: 'Б. МЕДВЕДИЦА',
+        labelAt: 'megrez',
+        labelOffset: [0, -14],
+        lines: [
+          ['dubhe', 'merak'], ['merak', 'phecda'], ['phecda', 'megrez'],
+          ['megrez', 'dubhe'], ['megrez', 'alioth'], ['alioth', 'mizar'], ['mizar', 'alkaid']
+        ]
+      },
+      {
+        name: 'М. МЕДВЕДИЦА',
+        labelAt: 'polaris',
+        labelOffset: [0, -12],
+        lines: [
+          ['polaris', 'yildun'], ['yildun', 'eps_umi'], ['eps_umi', 'zeta_umi'],
+          ['zeta_umi', 'kochab'], ['kochab', 'pherkad'], ['pherkad', 'eta_umi'], ['eta_umi', 'zeta_umi']
+        ]
+      },
+      {
+        name: 'КАССИОПЕЯ',
+        labelAt: 'gamma_cas',
+        labelOffset: [0, 14],
+        lines: [
+          ['caph', 'schedar'], ['schedar', 'gamma_cas'], ['gamma_cas', 'ruchbah'], ['ruchbah', 'segin']
+        ]
+      },
+      {
+        name: 'ЛЕВ',
+        labelAt: 'algieba',
+        labelOffset: [0, -14],
+        lines: [
+          ['regulus', 'eta_leo'], ['eta_leo', 'algieba'], ['algieba', 'adhafera'],
+          ['adhafera', 'rasalas'], ['algieba', 'zosma'], ['zosma', 'denebola'],
+          ['denebola', 'chertan'], ['chertan', 'regulus']
+        ]
+      },
+      {
+        name: 'ВОЛОПАС',
+        labelAt: 'izar',
+        labelOffset: [16, 0],
+        lines: [
+          ['arcturus', 'muphrid'], ['arcturus', 'izar'], ['izar', 'nekkar'],
+          ['nekkar', 'seginus'], ['seginus', 'rho_boo'], ['rho_boo', 'arcturus']
+        ]
+      },
+      {
+        name: 'ДЕВА',
+        labelAt: 'porrima',
+        labelOffset: [0, -12],
+        lines: [
+          ['spica', 'heze'], ['heze', 'porrima'], ['porrima', 'auva'],
+          ['auva', 'vindemiatrix'], ['heze', 'auva']
+        ]
+      },
+      {
+        name: 'БЛИЗНЕЦЫ',
+        labelAt: 'wasat',
+        labelOffset: [0, 14],
+        lines: [
+          ['castor', 'pollux'], ['castor', 'mebsuta'], ['mebsuta', 'tejat'],
+          ['pollux', 'wasat'], ['wasat', 'alhena']
+        ]
+      },
+      {
+        name: 'ВОЗНИЧИЙ',
+        labelAt: 'capella',
+        labelOffset: [0, -14],
+        lines: [
+          ['capella', 'menkalinan'], ['menkalinan', 'mahasim'], ['mahasim', 'elnath'],
+          ['elnath', 'hassaleh'], ['hassaleh', 'capella']
+        ]
+      },
+      {
+        name: 'ОРИОН',
+        labelAt: 'alnilam',
+        labelOffset: [0, 14],
+        lines: [
+          ['betelgeuse', 'bellatrix'], ['betelgeuse', 'alnitak'], ['bellatrix', 'mintaka'],
+          ['alnitak', 'alnilam'], ['alnilam', 'mintaka'], ['alnitak', 'saiph'],
+          ['mintaka', 'rigel'], ['saiph', 'rigel']
+        ]
+      }
+    ];
 
-            // --- ФАЗА 2: РАВНОМЕРНОЕ ЗАПОЛНЕНИЕ СЕРДЦА (КИРПИЧНАЯ СЕТКА) ---
-            // Создаём уменьшенный внутренний полигон, чтобы слова не задевали контур
-            const innerMarginScale = 0.80;
-            const innerCenterY = -baseScale * 1.5; // визуальный центр сердца
-            const innerPolygon = rawPts.map(p => ({
-                x: p.x * innerMarginScale,
-                y: innerCenterY + (p.y - innerCenterY) * innerMarginScale
-            }));
+    // Детерминированные фоновые звёзды для карты
+    const BG_STARS = (() => {
+      const list = [];
+      let seed = 27032024;
+      const rand = () => {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return seed / 4294967296;
+      };
+      for (let i = 0; i < 440; i++) {
+        const ra = rand() * 24;
+        const dec = -30 + Math.pow(rand(), 0.72) * 120;
+        const size = 0.4 + Math.pow(rand(), 3.2) * 1.35;
+        const alpha = 0.2 + rand() * 0.65;
+        const phase = rand() * Math.PI * 2;
+        const speed = 0.55 + rand() * 1.7;
+        list.push({ ra, dec, size, alpha, phase, speed });
+      }
+      return list;
+    })();
 
-            // Определяем границы внутренней области
-            let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-            for (const p of innerPolygon) {
-                if (p.x < minX) minX = p.x;
-                if (p.x > maxX) maxX = p.x;
-                if (p.y < minY) minY = p.y;
-                if (p.y > maxY) maxY = p.y;
-            }
+    // Фоновые звёзды для входного экрана
+    const introCanvas = document.getElementById('introStarsCanvas');
+    const introCtx = introCanvas.getContext('2d');
+    const INTRO_STARS = Array.from({ length: 160 }, (_, i) => ({
+      x: ((i * 73.13) % 100) / 100,
+      y: ((i * 41.77 + 19) % 100) / 100,
+      r: 0.45 + ((i * 17) % 10) / 10 * 1.15,
+      a: 0.25 + ((i * 23) % 10) / 10 * 0.65,
+      phase: i * 0.9,
+      speed: 0.5 + ((i * 13) % 10) / 10 * 1.3
+    }));
 
-            // Щедрые отступы по горизонтали и вертикали, вычисленные от размера шрифта
-            const fillFontSize = baseFontSize * 0.84;
-            const colStep = isMobile ? (fillFontSize * 5.4) : (fillFontSize * 5.9);
-            const rowStep = isMobile ? (fillFontSize * 2.15) : (fillFontSize * 2.25);
+    function resizeIntroCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      introCanvas.width = window.innerWidth * dpr;
+      introCanvas.height = window.innerHeight * dpr;
+      introCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
 
-            const interiorCandidates = [];
-            let rowIndex = 0;
+    function drawIntroStars(t) {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      introCtx.clearRect(0, 0, w, h);
+      INTRO_STARS.forEach(s => {
+        const pulse = 0.55 + 0.45 * Math.sin(t * s.speed + s.phase);
+        introCtx.globalAlpha = s.a * pulse;
+        introCtx.fillStyle = '#fffdf7';
+        introCtx.beginPath();
+        introCtx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+        introCtx.fill();
+      });
+      introCtx.globalAlpha = 1;
+    }
 
-            for (let y = minY; y <= maxY; y += rowStep) {
-                // Кирпичное смещение чётных/нечётных строк для идеальной читаемости и баланса
-                const xOffset = (rowIndex % 2 === 1) ? (colStep * 0.5) : 0;
-                for (let x = minX - colStep * 0.5; x <= maxX + colStep * 0.5; x += colStep) {
-                    const px = x + xOffset;
-                    const py = y;
-                    if (isInsideHeart(px, py, innerPolygon)) {
-                        // Расстояние до центра — для мягкого появления от краёв или от центра
-                        const distToCenter = Math.hypot(px, py - innerCenterY);
-                        interiorCandidates.push({
-                            x: px,
-                            y: py,
-                            dist: distToCenter
-                        });
-                    }
-                }
-                rowIndex++;
-            }
+    // Стереографическая проекция (RA, Dec) -> круг горизонта
+    function projectStar(ra, dec, cx, cy, R) {
+      const decRad = dec * Math.PI / 180;
+      const ha = ((FIXED_LST - ra) * 15) * Math.PI / 180;
+      const sinAlt = Math.sin(decRad) * Math.sin(OBSERVER_LAT_RAD) + Math.cos(decRad) * Math.cos(OBSERVER_LAT_RAD) * Math.cos(ha);
+      const alt = Math.asin(Math.max(-1, Math.min(1, sinAlt)));
+      if (alt < -0.02) return null;
 
-            // Сортируем внутренние фразы от краёв к центру, чтобы заполнение выглядело органично
-            interiorCandidates.sort((a, b) => b.dist - a.dist);
+      const cosAz = (Math.sin(decRad) - Math.sin(alt) * Math.sin(OBSERVER_LAT_RAD)) / (Math.cos(alt) * Math.cos(OBSERVER_LAT_RAD) + 1e-9);
+      let az = Math.acos(Math.max(-1, Math.min(1, cosAz)));
+      if (Math.sin(ha) > 0) az = 2 * Math.PI - az;
 
-            const fillStart = contourStart + contourDuration + 150;
-            const fillDuration = 5400;
-            const totalFill = Math.max(1, interiorCandidates.length);
+      const z = (Math.PI / 2 - alt) / (Math.PI / 2);
+      const r = z * R;
+      const x = cx - r * Math.sin(az);
+      const y = cy - r * Math.cos(az);
+      return { x, y, alt };
+    }
 
-            interiorCandidates.forEach((pt, idx) => {
-                const progress = idx / totalFill;
-                const appearTime = fillStart + progress * fillDuration + (Math.random() * 120);
+    const canvas = document.getElementById('starMapCanvas');
+    const ctx = canvas.getContext('2d');
+    let animTime = 0;
 
-                heartWords.push({
-                    text: nextPhrase(),
-                    nx: pt.x,
-                    ny: pt.y,
-                    fontSize: fillFontSize * (0.94 + Math.random() * 0.12),
-                    color: pickColor(false),
-                    isContour: false,
-                    appearTime: appearTime,
-                    fadeDuration: 850,
-                    angle: 0,
-                    glow: 7
-                });
-            });
+    function resizeStarMapCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
 
-            // Центральное главное признание — чуть крупнее и ярче, поверх ровной середины
-            heartWords.push({
-                text: "Я тебя люблю",
-                nx: 0,
-                ny: innerCenterY,
-                fontSize: baseFontSize * 1.32,
-                color: "#fff5f7",
-                isContour: true,
-                appearTime: fillStart + fillDuration + 200,
-                fadeDuration: 1000,
-                angle: 0,
-                glow: 18
-            });
-        }
+    function drawStarMap(targetCtx, width, height, opts = {}) {
+      const theme = THEMES[STATE.theme] || THEMES.midnight;
+      const cx = width / 2;
+      const cy = height / 2;
+      const outerR = Math.min(width, height) * 0.465;
+      const skyR = outerR - 14;
+      const twinkleFactor = opts.static ? 0 : animTime;
 
-        function easeOutCubic(x) {
-            return 1 - Math.pow(1 - x, 3);
-        }
+      targetCtx.save();
 
-        function startHeartAnimation() {
-            if (heartAnimId) cancelAnimationFrame(heartAnimId);
-            captionShown = false;
-            finalCaption.classList.remove('visible');
+      // Внешние тонкие кольца
+      targetCtx.beginPath();
+      targetCtx.arc(cx, cy, outerR, 0, Math.PI * 2);
+      targetCtx.strokeStyle = theme.accent;
+      targetCtx.lineWidth = 1.1;
+      targetCtx.globalAlpha = 0.75;
+      targetCtx.stroke();
 
-            resizeHeartCanvas();
-            generateHeartWords();
-            heartStartTime = performance.now();
+      targetCtx.beginPath();
+      targetCtx.arc(cx, cy, outerR - 4, 0, Math.PI * 2);
+      targetCtx.strokeStyle = theme.accentSoft;
+      targetCtx.lineWidth = 0.6;
+      targetCtx.globalAlpha = 0.85;
+      targetCtx.stroke();
 
-            const lastAppear = Math.max(...heartWords.map(w => w.appearTime + w.fadeDuration));
+      // Деликатные деления по кругу
+      targetCtx.globalAlpha = 0.42;
+      for (let i = 0; i < 72; i++) {
+        const ang = (i * 5) * Math.PI / 180;
+        const len = i % 9 === 0 ? 6 : 3;
+        targetCtx.beginPath();
+        targetCtx.moveTo(cx + Math.cos(ang) * (outerR - 4), cy + Math.sin(ang) * (outerR - 4));
+        targetCtx.lineTo(cx + Math.cos(ang) * (outerR - 4 - len), cy + Math.sin(ang) * (outerR - 4 - len));
+        targetCtx.strokeStyle = theme.accent;
+        targetCtx.lineWidth = i % 9 === 0 ? 1 : 0.6;
+        targetCtx.stroke();
+      }
+      targetCtx.globalAlpha = 1;
 
-            function render(now) {
-                const elapsed = now - heartStartTime;
-                hCtx.clearRect(0, 0, hWidth, hHeight);
+      // Стороны света
+      const dirs = [
+        { label: 'С', ang: -Math.PI / 2 },
+        { label: 'Ю', ang: Math.PI / 2 },
+        { label: 'В', ang: Math.PI },
+        { label: 'З', ang: 0 }
+      ];
+      targetCtx.font = `500 ${Math.max(8, Math.round(outerR * 0.046))}px Montserrat, sans-serif`;
+      targetCtx.fillStyle = theme.accent;
+      targetCtx.textAlign = 'center';
+      targetCtx.textBaseline = 'middle';
+      dirs.forEach(d => {
+        targetCtx.fillText(d.label, cx + Math.cos(d.ang) * (outerR + 10), cy + Math.sin(d.ang) * (outerR + 10));
+      });
 
-                // Центр сердца (немного приподнят, чтобы оставить место для подписи снизу)
-                const cx = hWidth / 2;
-                const cy = hHeight / 2 - (hHeight < 700 ? 22 : 30);
+      // Область неба
+      targetCtx.beginPath();
+      targetCtx.arc(cx, cy, skyR, 0, Math.PI * 2);
+      targetCtx.save();
+      targetCtx.clip();
 
-                // Мягкое «дыхание» всего сердца после завершения заполнения
-                let globalPulse = 1;
-                if (elapsed > lastAppear - 600) {
-                    const breathTime = (elapsed - (lastAppear - 600)) * 0.0022;
-                    globalPulse = 1 + 0.025 * Math.sin(breathTime);
-                }
+      const skyGrad = targetCtx.createRadialGradient(cx, cy * 0.92, skyR * 0.05, cx, cy, skyR);
+      skyGrad.addColorStop(0, theme.skyCenter);
+      skyGrad.addColorStop(1, theme.skyEdge);
+      targetCtx.fillStyle = skyGrad;
+      targetCtx.fillRect(cx - skyR, cy - skyR, skyR * 2, skyR * 2);
 
-                // Нежное фоновое свечение в центре сердца
-                const glowRadius = Math.min(hWidth, hHeight) * 0.42 * globalPulse;
-                const glowAlpha = Math.min(0.22, (elapsed / 6000) * 0.22);
-                const radGrad = hCtx.createRadialGradient(cx, cy, 0, cx, cy, glowRadius);
-                radGrad.addColorStop(0, `rgba(244, 63, 94, ${glowAlpha})`);
-                radGrad.addColorStop(0.6, `rgba(190, 18, 60, ${glowAlpha * 0.35})`);
-                radGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-                hCtx.fillStyle = radGrad;
-                hCtx.beginPath();
-                hCtx.arc(cx, cy, glowRadius, 0, Math.PI * 2);
-                hCtx.fill();
+      // Лёгкое свечение Млечного Пути
+      const mwGrad = targetCtx.createLinearGradient(cx - skyR, cy - skyR * 0.6, cx + skyR, cy + skyR * 0.7);
+      mwGrad.addColorStop(0, 'rgba(255,255,255,0)');
+      mwGrad.addColorStop(0.45, 'rgba(220,232,255,0.038)');
+      mwGrad.addColorStop(0.55, 'rgba(226,194,117,0.025)');
+      mwGrad.addColorStop(1, 'rgba(255,255,255,0)');
+      targetCtx.fillStyle = mwGrad;
+      targetCtx.fillRect(cx - skyR, cy - skyR, skyR * 2, skyR * 2);
 
-                hCtx.textAlign = 'center';
-                hCtx.textBaseline = 'middle';
+      // Концентрические пунктирные круги сетки
+      targetCtx.strokeStyle = theme.ecliptic;
+      targetCtx.lineWidth = 0.6;
+      targetCtx.setLineDash([2, 4]);
+      targetCtx.beginPath();
+      targetCtx.arc(cx, cy, skyR * 0.38, 0, Math.PI * 2);
+      targetCtx.stroke();
+      targetCtx.beginPath();
+      targetCtx.arc(cx, cy, skyR * 0.72, 0, Math.PI * 2);
+      targetCtx.stroke();
+      targetCtx.setLineDash([]);
 
-                for (const w of heartWords) {
-                    if (elapsed < w.appearTime) continue;
+      // Фоновые звёзды
+      BG_STARS.forEach(s => {
+        const p = projectStar(s.ra, s.dec, cx, cy, skyR);
+        if (!p) return;
+        const pulse = opts.static ? 1 : 0.78 + 0.22 * Math.sin(twinkleFactor * s.speed + s.phase);
+        targetCtx.globalAlpha = s.alpha * pulse;
+        targetCtx.fillStyle = theme.starColor;
+        targetCtx.beginPath();
+        targetCtx.arc(p.x, p.y, s.size, 0, Math.PI * 2);
+        targetCtx.fill();
+      });
+      targetCtx.globalAlpha = 1;
 
-                    const rawProgress = Math.min(1, (elapsed - w.appearTime) / w.fadeDuration);
-                    const eased = easeOutCubic(rawProgress);
+      // Проекция именованных звёзд
+      const projected = {};
+      Object.keys(STAR_CATALOG).forEach(key => {
+        const st = STAR_CATALOG[key];
+        projected[key] = projectStar(st.ra, st.dec, cx, cy, skyR);
+      });
 
-                    const alpha = eased;
-                    // Плавное увеличение при появлении
-                    const scale = (0.55 + 0.45 * eased) * globalPulse;
-
-                    const drawX = cx + w.nx * globalPulse;
-                    const drawY = cy + w.ny * globalPulse;
-
-                    hCtx.save();
-                    hCtx.translate(drawX, drawY);
-                    if (w.angle !== 0) hCtx.rotate(w.angle);
-                    hCtx.scale(scale, scale);
-
-                    hCtx.globalAlpha = alpha;
-                    hCtx.font = `${w.isContour ? '600' : '400'} ${w.fontSize}px "Montserrat", "Cormorant Garamond", sans-serif`;
-                    hCtx.fillStyle = w.color;
-                    hCtx.shadowColor = w.isContour ? 'rgba(251, 113, 133, 0.85)' : 'rgba(244, 63, 94, 0.65)';
-                    hCtx.shadowBlur = w.glow * eased;
-
-                    hCtx.fillText(w.text, 0, 0);
-                    hCtx.restore();
-                }
-
-                // Показываем финальную подпись и кнопку «Повторить» после завершения анимации
-                if (!captionShown && elapsed > lastAppear + 200) {
-                    captionShown = true;
-                    finalCaption.classList.add('visible');
-                }
-
-                heartAnimId = requestAnimationFrame(render);
-            }
-
-            heartAnimId = requestAnimationFrame(render);
-        }
-
-        /* ==========================================================================
-           5. ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ И ОБРАБОТЧИКИ СОБЫТИЙ
-           ========================================================================== */
-        const screenIntro = document.getElementById('screen-intro');
-        const screenHeart = document.getElementById('screen-heart');
-        const openBtn = document.getElementById('open-btn');
-        const replayBtn = document.getElementById('replay-btn');
-
-        openBtn.addEventListener('click', () => {
-            screenIntro.classList.add('hidden-screen');
-            screenHeart.classList.remove('hidden-screen');
-            // Запускаем анимацию сердца чуть раньше окончания затухания первого экрана
-            setTimeout(() => {
-                startHeartAnimation();
-            }, 450);
+      // Линии созвездий
+      if (STATE.showLines) {
+        targetCtx.strokeStyle = theme.constLine;
+        targetCtx.lineWidth = 0.85;
+        CONSTELLATIONS.forEach(c => {
+          c.lines.forEach(([a, b]) => {
+            const p1 = projected[a];
+            const p2 = projected[b];
+            if (!p1 || !p2) return;
+            targetCtx.beginPath();
+            targetCtx.moveTo(p1.x, p1.y);
+            targetCtx.lineTo(p2.x, p2.y);
+            targetCtx.stroke();
+          });
         });
+      }
 
-        replayBtn.addEventListener('click', () => {
-            startHeartAnimation();
-        });
+      // Яркие звёзды с ореолом
+      Object.keys(STAR_CATALOG).forEach(key => {
+        const st = STAR_CATALOG[key];
+        const p = projected[key];
+        if (!p) return;
+        const r = Math.max(1.1, 3.2 - st.mag * 0.55);
 
-        window.addEventListener('resize', () => {
-            resizeBgCanvas();
-            initBokeh();
-            if (!screenHeart.classList.contains('hidden-screen')) {
-                resizeHeartCanvas();
-                generateHeartWords();
-            }
-        });
+        if (st.mag <= 2.1) {
+          const glow = targetCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 4.2);
+          glow.addColorStop(0, 'rgba(255, 250, 232, 0.56)');
+          glow.addColorStop(0.5, 'rgba(226, 194, 117, 0.14)');
+          glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          targetCtx.fillStyle = glow;
+          targetCtx.beginPath();
+          targetCtx.arc(p.x, p.y, r * 4.2, 0, Math.PI * 2);
+          targetCtx.fill();
+        }
 
-        // Инициализация при загрузке страницы
-        window.addEventListener('load', () => {
-            resizeBgCanvas();
-            initBokeh();
-            requestAnimationFrame(animateBokeh);
-            playIntroText();
+        targetCtx.fillStyle = theme.starColor;
+        targetCtx.beginPath();
+        targetCtx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        targetCtx.fill();
+      });
+
+      // Подписи созвездий
+      if (STATE.showLabels) {
+        targetCtx.font = `400 ${Math.max(7, Math.round(outerR * 0.036))}px Montserrat, sans-serif`;
+        targetCtx.fillStyle = theme.constLabel;
+        targetCtx.textAlign = 'center';
+        targetCtx.textBaseline = 'middle';
+        CONSTELLATIONS.forEach(c => {
+          const anchor = projected[c.labelAt];
+          if (!anchor) return;
+          const [ox, oy] = c.labelOffset;
+          targetCtx.fillText(c.name, anchor.x + ox, anchor.y + oy);
         });
-    </script>
+      }
+
+      targetCtx.restore();
+      targetCtx.beginPath();
+      targetCtx.arc(cx, cy, skyR, 0, Math.PI * 2);
+      targetCtx.strokeStyle = theme.accentSoft;
+      targetCtx.lineWidth = 0.8;
+      targetCtx.stroke();
+
+      targetCtx.restore();
+    }
+
+    function renderLoop() {
+      animTime += 0.024;
+      if (!introScreen.classList.contains('is-hidden')) {
+        drawIntroStars(animTime);
+      }
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        drawStarMap(ctx, rect.width, rect.height, { static: false });
+      }
+      requestAnimationFrame(renderLoop);
+    }
+
+    // Последовательное появление фраз на входном экране
+    const introTimers = [];
+    function playIntroSequence() {
+      const ids = ['phraseSparkle', 'phrase1', 'phrase2', 'phrase3', 'phraseBtn'];
+      introTimers.forEach(id => clearTimeout(id));
+      introTimers.length = 0;
+
+      ids.forEach(id => document.getElementById(id).classList.remove('is-visible'));
+      const delays = [250, 850, 1800, 2950, 4100];
+      ids.forEach((id, idx) => {
+        introTimers.push(setTimeout(() => {
+          document.getElementById(id).classList.add('is-visible');
+        }, delays[idx]));
+      });
+    }
+
+    const introScreen = document.getElementById('introScreen');
+    const mapScreen = document.getElementById('mapScreen');
+
+    function openMapScreen() {
+      introScreen.classList.add('is-hidden');
+      mapScreen.classList.add('is-visible');
+      setTimeout(resizeStarMapCanvas, 120);
+    }
+
+    function returnToIntro() {
+      closeSettings();
+      mapScreen.classList.remove('is-visible');
+      introScreen.classList.remove('is-hidden');
+      playIntroSequence();
+    }
+
+    // Экспорт постера в высоком разрешении PNG (без города и без времени)
+    function exportPosterPNG() {
+      const W = 1600;
+      const H = 2160;
+      const off = document.createElement('canvas');
+      off.width = W;
+      off.height = H;
+      const c = off.getContext('2d');
+      const theme = THEMES[STATE.theme] || THEMES.midnight;
+
+      const bg = c.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, theme.posterBg1);
+      bg.addColorStop(1, theme.posterBg2);
+      c.fillStyle = bg;
+      c.fillRect(0, 0, W, H);
+
+      // Рамки
+      c.strokeStyle = theme.accentSoft;
+      c.lineWidth = 2.5;
+      c.strokeRect(56, 56, W - 112, H - 112);
+      c.lineWidth = 1.5;
+      c.strokeRect(86, 86, W - 172, H - 172);
+
+      // Заголовок сверху
+      c.fillStyle = theme.accent;
+      c.font = '500 22px Montserrat, sans-serif';
+      c.textAlign = 'center';
+      c.fillText('КАРТА ЗВЁЗДНОГО НЕБА', W / 2, 200);
+
+      // Круглая карта
+      const mapSize = 1040;
+      c.save();
+      c.translate((W - mapSize) / 2, 290);
+      drawStarMap(c, mapSize, mapSize, { static: true });
+      c.restore();
+
+      // Разделитель
+      c.strokeStyle = theme.accentSoft;
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(W / 2 - 170, 1455);
+      c.lineTo(W / 2 - 26, 1455);
+      c.moveTo(W / 2 + 26, 1455);
+      c.lineTo(W / 2 + 170, 1455);
+      c.stroke();
+      c.fillStyle = theme.accent;
+      c.font = '400 28px serif';
+      c.fillText('✦', W / 2, 1465);
+
+      // Заголовок постера
+      c.fillStyle = theme.textMain;
+      c.font = '500 84px "Cormorant Garamond", Georgia, serif';
+      c.fillText(STATE.title, W / 2, 1605);
+
+      // Посвящение
+      c.fillStyle = theme.textMuted;
+      c.font = 'italic 400 42px "Cormorant Garamond", Georgia, serif';
+      c.fillText(STATE.dedication, W / 2, 1705);
+
+      // Только дата и координаты
+      c.fillStyle = theme.accent;
+      c.font = '500 28px Montserrat, sans-serif';
+      c.fillText('27 МАРТА 2024', W / 2, 1872);
+
+      c.fillStyle = theme.textMuted;
+      c.font = '400 24px Montserrat, sans-serif';
+      c.fillText(STATE.coords, W / 2, 1924);
+
+      const link = document.createElement('a');
+      link.download = 'star-map-27-03-2024.png';
+      link.href = off.toDataURL('image/png');
+      link.click();
+
+      const toast = document.getElementById('toastMsg');
+      toast.style.opacity = '1';
+      setTimeout(() => { toast.style.opacity = '0'; }, 2400);
+    }
+
+    // Управление панелью настроек
+    const settingsPanel = document.getElementById('settingsPanel');
+    function closeSettings() {
+      settingsPanel.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      settingsPanel.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+    }
+
+    document.getElementById('toggleSettingsBtn').addEventListener('click', () => {
+      const open = settingsPanel.classList.contains('opacity-100');
+      settingsPanel.classList.toggle('opacity-100', !open);
+      settingsPanel.classList.toggle('pointer-events-auto', !open);
+      settingsPanel.classList.toggle('translate-y-0', !open);
+      settingsPanel.classList.toggle('opacity-0', open);
+      settingsPanel.classList.toggle('pointer-events-none', open);
+      settingsPanel.classList.toggle('translate-y-2', open);
+    });
+    document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
+
+    document.getElementById('openMapBtn').addEventListener('click', openMapScreen);
+    document.getElementById('replayIntroBtn').addEventListener('click', returnToIntro);
+
+    document.getElementById('inputTitle').addEventListener('input', (e) => {
+      STATE.title = e.target.value || ' ';
+      document.getElementById('posterTitle').textContent = STATE.title;
+    });
+    document.getElementById('inputDedication').addEventListener('input', (e) => {
+      STATE.dedication = e.target.value || ' ';
+      document.getElementById('posterDedication').textContent = STATE.dedication;
+    });
+    document.getElementById('inputCoords').addEventListener('input', (e) => {
+      STATE.coords = e.target.value || ' ';
+      document.getElementById('posterCoords').textContent = STATE.coords;
+    });
+    document.getElementById('toggleLines').addEventListener('change', (e) => {
+      STATE.showLines = e.target.checked;
+    });
+    document.getElementById('toggleLabels').addEventListener('change', (e) => {
+      STATE.showLabels = e.target.checked;
+    });
+
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const theme = btn.dataset.theme;
+        STATE.theme = theme;
+        document.body.classList.remove('theme-midnight', 'theme-pearl', 'theme-velvet');
+        document.body.classList.add(`theme-${theme}`);
+        document.querySelectorAll('.theme-btn').forEach(b => {
+          b.style.borderColor = b === btn ? 'rgba(226,194,117,0.75)' : 'rgba(255,255,255,0.1)';
+          b.style.background = b === btn ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.05)';
+        });
+      });
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', exportPosterPNG);
+    document.getElementById('quickDownloadBtn').addEventListener('click', exportPosterPNG);
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    window.addEventListener('resize', () => {
+      resizeIntroCanvas();
+      resizeStarMapCanvas();
+    });
+
+    window.addEventListener('load', () => {
+      resizeIntroCanvas();
+      resizeStarMapCanvas();
+      playIntroSequence();
+      renderLoop();
+    });
+  </script>
 </body>
 </html>
